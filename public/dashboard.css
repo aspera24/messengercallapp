@@ -771,8 +771,8 @@ a {
 
 #hasProfile {
     display: none;
-    width: 36px;
-    height: 36px;
+    width: 33px;
+    height: 33px;
     object-fit: cover;
     border: 1px solid var(--mf-border);
     border-radius: 50%;
@@ -782,8 +782,8 @@ a {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 33px;
+    height: 33px;
     color: #c4ddff;
     background: #123260;
     border: 1px solid var(--mf-border);

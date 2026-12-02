@@ -680,7 +680,7 @@ body {
     .meetingHeading {
         position: absolute;
         display: flex;
-        top: 60px;
+        top: 50px;
         right: 6px;
         z-index: 1;
         background: transparent;
@@ -752,6 +752,10 @@ body {
     #profile {
         width: 30px;
         height: 30px;
+    }
+
+    .profileCont {
+        box-shadow: none;
     }
 }
 
