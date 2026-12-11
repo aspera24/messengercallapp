@@ -166,6 +166,9 @@ function endMeeting(roomId) {
             console.error(err);
         }
 
+        // REALTIME UPDATE ROOMS DASHBOARD
+        io.emit("rooms-updated");
+
     });
 
     // Update meeting
@@ -1003,7 +1006,6 @@ io.on("connection", (socket) => {
 
 
 
-
     // CREATE ROOM
     socket.on("create-room", ({ participants = [] }) => {
 
@@ -1054,10 +1056,7 @@ io.on("connection", (socket) => {
             'active'
         )
         `,
-            [
-                roomId,
-                user.id
-            ],
+            [roomId, user.id],
             (err) => {
 
                 if (err) {
@@ -1087,10 +1086,7 @@ io.on("connection", (socket) => {
                     NOW()
                 )
                 `,
-                    [
-                        roomId,
-                        user.id
-                    ],
+                    [roomId, user.id],
                     (err, result) => {
 
                         if (err) {
@@ -1120,16 +1116,17 @@ io.on("connection", (socket) => {
                             NOW()
                         )
                         `,
-                            [
-                                result.insertId,
-                                user.id
-                            ],
+                            [result.insertId, user.id],
                             (err) => {
 
                                 if (err) {
-                                    console.error("Insert participant error:", err);
+                                    console.error(
+                                        "Insert participant error:",
+                                        err
+                                    );
                                 }
 
+                                // Notify room creator
                                 socket.emit("room-created", {
                                     roomId
                                 });
@@ -1138,6 +1135,9 @@ io.on("connection", (socket) => {
                                     roomId,
                                     startedAt: activeMeeting.startedAt
                                 });
+
+                                // REALTIME ROOM DASHBOARD UPDATE
+                                io.emit("rooms-updated");
 
                                 startMeetingBroadcast(roomId);
 
@@ -1151,6 +1151,7 @@ io.on("connection", (socket) => {
         );
 
     });
+
 
     function startMeetingBroadcast(roomId) {
 
@@ -1436,7 +1437,18 @@ io.on("connection", (socket) => {
                         [
                             result[0].id,
                             target.user.id
-                        ]
+                        ],
+                        (err) => {
+
+                            if (err) {
+                                console.error("REMOVE USER -> UPDATE PARTICIPANTS:", err);
+                                return;
+                            }
+
+                            // REALTIME UPDATE ROOMS DASHBOARD
+                            io.emit("rooms-updated");
+
+                        }
                     );
 
                 }

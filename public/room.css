@@ -1,0 +1,153 @@
+/* Main Container */
+.roomGen {
+    background: transparent;
+    padding: 15px 0;
+    color: inherit;
+    height: 40%;
+    overflow-x: hidden;
+}
+
+.roomGen h4,
+.roomGen h5 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-weight: 600;
+    font-size: clamp(10px, 1.5vh, 30px);
+}
+
+.room-card {
+    background: transparent;
+    /* border: 1px solid var(--mf-border); */
+    border-radius: 15px;
+    padding: 10px;
+    margin-bottom: 3px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--mf-bg-transp);
+}
+
+.room-info {
+    font-size: clamp(8px, 1vh, 14px);
+    line-height: 1.5;
+}
+
+.room-info strong {
+    color: var(--mf-muted);
+    font-weight: normal;
+}
+
+/* Plain Button */
+.btn-view-participants {
+    background: transparent;
+    border: transparent;
+    color: inherit;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.btn-view-participants:hover {
+    opacity: 0.7;
+}
+
+/* Floating Participants Container */
+#participantsContainer {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+
+    transform: translate(-50%, -50%) scale(0.95);
+
+    width: 380px;
+    max-width: calc(100vw - 30px);
+    max-height: 75vh;
+
+    overflow-y: auto;
+
+    background: var(--mf-bg-deep);
+    border: 1px solid var(--mf-border);
+    border-radius: 14px;
+
+    padding: 18px;
+
+    z-index: 999999 !important;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        visibility 0.2s ease;
+}
+
+#participantsContainer.show {
+    display: block !important;
+    position: fixed !important;
+
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+
+    width: 380px !important;
+    max-width: calc(100vw - 30px) !important;
+
+    height: auto !important;
+    max-height: 75vh !important;
+
+    transform: translate(-50%, -50%) scale(1) !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+
+    overflow-y: auto !important;
+
+    background: var(--mf-bg-deep) !important;
+    border: 1px solid var(--mf-border) !important;
+    border-radius: 14px !important;
+
+    z-index: 2147483647 !important;
+}
+/* Header */
+.participants-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 15px;
+}
+
+.participants-header h3 {
+    margin: 0;
+    font-size: 16px;
+    color: var(--mf-text);
+}
+
+/* Close Button */
+#closeParticipants {
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 8px;
+
+    background: transparent;
+    color: var(--mf-text-muted);
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#closeParticipants:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--mf-text);
+}

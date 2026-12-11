@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="/profile.css">
     <link rel="stylesheet" href="/recordControl.css">
     <link rel="stylesheet" href="/camera.css">
+    <link rel="stylesheet" href="/room.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="icon" href="data:,">
 
@@ -164,7 +165,7 @@
                                     <i class="fa-regular fa-clock"></i>
                                     <span>00:00:00</span>
                                 </div>
-                                
+
                                 <button type="button" id="viewAccountSectionBtn" class="viewAccountSectionBtn"
                                     aria-label="View employees panel" aria-controls="accountSection"
                                     aria-expanded="false" title="View employees" onclick="toggleAccountSection()">
@@ -264,6 +265,11 @@
                                 <thead></thead>
                                 <tbody></tbody>
                             </table>
+
+                            <div class="roomGen" id="roomGen">
+                                <h4>Room Created</h4>
+                                <div id="roomListContainer">Loading rooms...</div>
+                            </div>
                         </div>
                     </div>
 
@@ -625,14 +631,33 @@
         </div><button id="toastClose" aria-label="Close notification"><i class="fa-solid fa-xmark"></i></button>
     </div>
 
+    <!-- ParticipantContainer -->
+    <div id="participantsContainer" style="display: none;">
+
+        <div class="participants-header">
+            <h3>Room Participants</h3>
+
+            <button type="button" id="closeParticipants">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <p>Room: <strong id="selectedRoomToken"></strong></p>
+
+        <ul id="participantsList"></ul>
+
+    </div>
+
     <script src="/socket.io/socket.io.js"></script>
     <script src="https://unpkg.com/three@0.158.0/build/three.min.js"></script>
     <script src="/lut.js" defer></script>
     <script src="/profile.js" defer></script>
     <script src="/app.js" defer></script>
+    <script src="/room.js" defer></script>
     <script src="/message.js" defer></script>
     <script src="/recordingStorage.js" defer></script>
     <script src="/recording.js" defer></script>
+
 </body>
 
 </html>

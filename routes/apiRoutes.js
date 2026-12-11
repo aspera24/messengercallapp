@@ -1788,5 +1788,65 @@ module.exports = (io, onlineUsers, joinedUsersInMeeting) => {
     );
 
 
+
+    router.get('/rooms', async (req, res) => {
+        try {
+            const query = `
+                SELECT 
+                    r.id AS room_id,
+                    r.room_token,
+                    r.status,
+                    r.created_at,
+                    r.ended_at,
+                    m.id AS meeting_id,
+                    CONCAT(u.firstname, ' ', u.lastname) AS admin_name,
+                    COUNT(DISTINCT mp.user_id) AS participant_count
+                FROM rooms r
+                LEFT JOIN users u ON r.admin_id = u.id
+                LEFT JOIN meetings m ON r.room_token = m.room_token
+                LEFT JOIN meeting_participants mp ON m.id = mp.meeting_id
+                GROUP BY r.id, m.id
+                ORDER BY r.created_at DESC
+            `;
+
+            const [rows] = await db.promise().query(query);
+            res.json({ success: true, data: rows });
+        } catch (error) {
+            console.error('Error fetching rooms:', error);
+            res.status(500).json({ success: false, message: 'Server error' });
+        }
+    });
+
+    router.get('/rooms/:room_token/participants', async (req, res) => {
+        const { room_token } = req.params;
+
+        try {
+            const query = `
+                SELECT 
+                    u.id AS user_id,
+                    u.firstname,
+                    u.lastname,
+                    u.username,
+                    u.profile_picture,
+                    mp.joined_at,
+                    mp.left_at
+                FROM meeting_participants mp
+                INNER JOIN meetings m ON mp.meeting_id = m.id
+                INNER JOIN users u ON mp.user_id = u.id
+                WHERE m.room_token = ?
+                ORDER BY mp.joined_at ASC
+            `;
+
+            const [participants] = await db.promise().query(query, [room_token]);
+            res.json({ success: true, data: participants });
+        } catch (error) {
+            console.error('Error fetching participants:', error);
+            res.status(500).json({ success: false, message: 'Server error' });
+        }
+    });
+
+
+
+
     return router
 }

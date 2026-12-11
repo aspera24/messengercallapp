@@ -251,6 +251,11 @@ a {
     overscroll-behavior: contain;
 }
 
+#userTable_wrapper {
+    height: 60%;
+    overflow-y: scroll;
+}
+
 .dt-layout-end {
     display: flex;
     align-items: center;

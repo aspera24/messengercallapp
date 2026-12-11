@@ -355,6 +355,7 @@ body {
             visibility 0s linear 0.22s !important;
 
         will-change: transform;
+        box-shadow: 8px 0 20px rgba(0, 0, 0, 0.22);
     }
 
     body.account-panel-open #accountSection.sidebarSection {
